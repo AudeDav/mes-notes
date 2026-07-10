@@ -12,6 +12,7 @@ const noteBodyInput = document.getElementById("note-body");
 const deleteNoteBtn = document.getElementById("delete-note-btn");
 const lastUpdatedEl = document.getElementById("last-updated");
 const noteTagsEl = document.getElementById("note-tags");
+const tagFormEl = document.getElementById("tag-form");
 const tagInputEl = document.getElementById("tag-input");
 const tagSuggestionsEl = document.getElementById("tag-suggestions");
 const tagFilterChipsEl = document.getElementById("tag-filter-chips");
@@ -310,12 +311,10 @@ deleteNoteBtn.addEventListener("click", () => {
 noteTitleInput.addEventListener("input", scheduleSave);
 noteBodyInput.addEventListener("input", scheduleSave);
 
-tagInputEl.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    addTagToActiveNote(tagInputEl.value);
-    tagInputEl.value = "";
-  }
+tagFormEl.addEventListener("submit", (e) => {
+  e.preventDefault();
+  addTagToActiveNote(tagInputEl.value);
+  tagInputEl.value = "";
 });
 
 searchInputEl.addEventListener("input", (e) => {
