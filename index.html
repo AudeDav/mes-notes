@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes Notes</title>
+  <meta name="description" content="Mes Notes est une application simple pour créer, organiser et retrouver vos notes personnelles par catégorie, directement dans votre navigateur.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#6c5ce7">
+  <meta property="og:title" content="Mes Notes">
+  <meta property="og:description" content="Créez, organisez et filtrez vos notes personnelles par catégorie.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Mes Notes</h1>
+        <button id="new-note-btn" class="btn-icon" title="Nouvelle note" aria-label="Nouvelle note">+</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Rechercher une note...">
+      </div>
+      <div id="tag-filter-chips" class="tag-filter-chips" hidden></div>
+      <ul id="notes-list" class="notes-list"></ul>
+      <p id="empty-list-message" class="empty-message" hidden>Aucune note pour le moment.</p>
+    </aside>
+
+    <main class="editor">
+      <div id="editor-empty-state" class="empty-state">
+        <p>Sélectionnez une note ou créez-en une nouvelle</p>
+        <button id="empty-state-new-btn" class="btn-primary">+ Nouvelle note</button>
+      </div>
+
+      <div id="editor-content" class="editor-content" hidden>
+        <div class="editor-toolbar">
+          <span id="last-updated" class="last-updated"></span>
+          <button id="delete-note-btn" class="btn-danger" title="Supprimer la note">Supprimer</button>
+        </div>
+        <div id="note-tags" class="tag-list"></div>
+        <div class="tag-input-row">
+          <input type="text" id="tag-input" class="tag-input" placeholder="Ajouter une catégorie…" list="tag-suggestions" autocomplete="off">
+          <datalist id="tag-suggestions"></datalist>
+        </div>
+        <input type="text" id="note-title" class="note-title-input" placeholder="Titre de la note">
+        <textarea id="note-body" class="note-body-input" placeholder="Écrivez votre note ici..."></textarea>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
